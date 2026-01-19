@@ -1,0 +1,70 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id         String   @id @default(cuid())
+  telegramId String   @unique
+  createdAt  DateTime @default(now())
+
+  gameSessions GameSession[]
+}
+
+model GameSession {
+  id        String     @id @default(cuid())
+  userId    String
+  difficulty GameDifficulty
+  startTime DateTime
+  endTime   DateTime?
+  result    GameSessionResult?
+
+  user   User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gameResult GameResult?
+}
+
+model GameResult {
+  id           String   @id @default(cuid())
+  sessionId    String   @unique
+  timeRemaining Int
+  movesCount   Int
+
+  session GameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
+model Theme {
+  id        String   @id @default(cuid())
+  name      String
+  assetPath String
+
+  cards Card[]
+}
+
+model Card {
+  id       String  @id @default(cuid())
+  themeId  String
+  imageUrl String
+  isJoker  Boolean @default(false)
+
+  theme Theme @relation(fields: [themeId], references: [id], onDelete: Cascade)
+}
+
+enum GameDifficulty {
+  easy
+  medium
+  hard
+}
+
+enum GameSessionResult {
+  victory
+  defeat
+  abandoned
+}

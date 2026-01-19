@@ -1,0 +1,33 @@
+{
+  "name": "memory-game-backend",
+  "version": "1.0.0",
+  "description": "Backend for Telegram WebApp Memory Game",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "tsx watch src/server.ts",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio",
+    "test:generate-init-data": "tsx scripts/generate-init-data.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fastify/cookie": "^7.0.0",
+    "@fastify/cors": "^8.5.0",
+    "@fastify/secure-session": "^6.2.0",
+    "@grammyjs/validator": "^1.0.1",
+    "@prisma/client": "^5.19.1",
+    "fastify": "^4.28.1",
+    "grammy": "^1.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.12",
+    "prisma": "^5.19.1",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.4"
+  }
+}

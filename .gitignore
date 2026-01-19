@@ -1,0 +1,21 @@
+node_modules/
+dist/
+*.log
+logs/
+coverage/
+.DS_Store
+*.local
+
+# Environment files (but keep .env.example tracked)
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+.env.*.local
+
+# Misc
+cookies.txt
+
+
+
