@@ -1,9 +1,9 @@
 import { useNavigate } from "react-router-dom";
 
 const difficulties = [
-  { id: "easy", label: "Лёгкий" },
-  { id: "medium", label: "Нормальный" },
-  { id: "hard", label: "Сложный" },
+  { id: "easy", label: "Easy" },
+  { id: "medium", label: "Normal" },
+  { id: "hard", label: "Hard" },
 ] as const;
 
 export type DifficultyId = (typeof difficulties)[number]["id"];
@@ -18,7 +18,7 @@ export const DifficultyScreen = () => {
   return (
     <main className="screen difficulty-screen">
       <div className="screen__content">
-        <h1 className="screen__title">Выберите сложность</h1>
+        <h1 className="screen__title">Choose difficulty</h1>
         <div className="difficulty-list">
           {difficulties.map((item) => (
             <button

@@ -9,7 +9,7 @@ export const RequireAuth = () => {
     return (
       <div className="screen start-screen">
         <div className="screen__content">
-          <p className="screen__subtitle">Загрузка...</p>
+          <p className="screen__subtitle">Loading...</p>
         </div>
       </div>
     );
