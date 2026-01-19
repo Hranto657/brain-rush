@@ -1,12 +1,24 @@
+## Dependencies
 node_modules/
+
+## Build outputs
 dist/
-*.log
-logs/
+build/
 coverage/
+
+## Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+## OS / FS noise
 .DS_Store
 *.local
 
-# Environment files (but keep .env.example tracked)
+## Environment files (keep .env.example tracked)
 .env
 .env.local
 .env.development
@@ -14,8 +26,29 @@ coverage/
 .env.test
 .env.*.local
 
-# Misc
+## IDE / editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+## Tooling caches
+.turbo
+.vite
+.next
+.parcel-cache
+
+## Backend specific
+backend/.prisma/
+
+## Frontend specific
+frontend/.vite/
+
+## Misc
 cookies.txt
-
-
-
+*.tmp
+*.swp
