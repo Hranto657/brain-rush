@@ -22,7 +22,7 @@ export const GameScreen = () => {
     startGame(state.difficulty)
       .then((created) => setSession(created))
       .catch((error) => {
-        console.error("Ошибка старта игры", error);
+        console.error("Failed to start game", error);
       });
   }, [state.difficulty, navigate]);
 
@@ -46,16 +46,14 @@ export const GameScreen = () => {
   return (
     <main className="screen game-screen">
       <div className="screen__content">
-        <h1 className="screen__title">Игра</h1>
-        <p className="screen__subtitle">
-          Игровая логика будет добавлена позже.
-        </p>
+        <h1 className="screen__title">Game</h1>
+        <p className="screen__subtitle">Game logic will be added later.</p>
         <button
           className="btn btn-primary"
           onClick={handleFinish}
           disabled={!session}
         >
-          Завершить (заглушка)
+          Finish (stub)
         </button>
       </div>
     </main>

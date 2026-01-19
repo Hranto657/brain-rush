@@ -1,8 +1,8 @@
 # Memory Game Frontend
 
-Клиентское приложение (React + TypeScript + Vite) для Telegram WebApp Memory Game.
+Client application (React + TypeScript + Vite) for the Telegram WebApp Memory Game.
 
-## Быстрый старт
+## Quick start
 
 ```bash
 cd frontend
@@ -10,12 +10,12 @@ npm install
 npm run dev
 ```
 
-Production-сборка:
+Production build:
 
 ```bash
 npm run build
 ```
 
-## Документация
+## Documentation
 
-Подробная документация по фронтенду находится в каталоге `docs/frontend/` в корне репозитория.
+Detailed frontend documentation is located in the `docs/frontend/` directory at the repository root.

@@ -37,30 +37,32 @@ export const StartScreen = () => {
       <div className="screen__content">
         <h1 className="screen__title">Memory Game</h1>
         <p className="screen__subtitle">
-          Минималистичная игра по памяти для Telegram
+          Minimalist memory game for Telegram
         </p>
         <button
           className="btn btn-primary"
           onClick={handleStart}
           disabled={!isAuthenticated || isLoading}
         >
-          {isLoading ? "Загрузка..." : "Начать"}
+          {isLoading ? "Loading..." : "Start"}
         </button>
         {showLoginBlock && (
           <>
             <p className="screen__hint">
-              Откройте приложение в Telegram или выполните вход.
+              Open the app in Telegram or sign in.
             </p>
             <button
               className="btn btn-secondary"
               onClick={handleLogin}
               disabled={isLoading}
             >
-              {isLoading ? "Входим..." : "Войти"}
+              {isLoading ? "Signing in..." : "Sign in"}
             </button>
           </>
         )}
-        {isLoading && <p className="screen__hint">Загрузка авторизации...</p>}
+        {isLoading && (
+          <p className="screen__hint">Authorizing via Telegram...</p>
+        )}
       </div>
       {import.meta.env.DEV && <DebugAuthPanel />}
     </main>

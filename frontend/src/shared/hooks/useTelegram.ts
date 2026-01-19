@@ -33,7 +33,7 @@ export const useTelegram = (): UseTelegramResult => {
 
     const tg = window.Telegram?.WebApp;
     if (!tg) {
-      console.warn("Telegram WebApp SDK не найден в window.Telegram");
+      console.warn("Telegram WebApp SDK not found in window.Telegram");
       return;
     }
 

@@ -11,8 +11,8 @@ export const getApiBaseUrl = (): string => API_BASE_URL;
 
 export const apiFetch = (path: string, options: RequestInit = {}) => {
   if (!API_BASE_URL) {
-    console.error("[API] VITE_API_BASE_URL не задан. Запрос остановлен.");
-    throw new Error("VITE_API_BASE_URL не настроен");
+    console.error("[API] VITE_API_BASE_URL is not set. Request aborted.");
+    throw new Error("VITE_API_BASE_URL is not configured");
   }
 
   const url = normalizeUrl(path);

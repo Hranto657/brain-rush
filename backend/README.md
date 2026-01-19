@@ -1,8 +1,8 @@
 # Memory Game Backend
 
-Короткое описание backend-части Telegram WebApp Memory Game.
+Short description of the backend part of the Telegram WebApp Memory Game.
 
-## Быстрый старт
+## Quick start
 
 ```bash
 cd backend
@@ -12,13 +12,13 @@ npx prisma migrate dev
 npm run dev
 ```
 
-Для production-сборки:
+For production builds:
 
 ```bash
 npm run build
 npm start
 ```
 
-## Документация
+## Documentation
 
-Подробная документация по backend находится в каталоге `docs/backend/` в корне репозитория.
+Detailed backend documentation is located in the `docs/backend/` directory at the repository root.

@@ -1,16 +1,16 @@
-## Memory Game Telegram WebApp монорепозиторий
+## Memory Game Telegram WebApp Monorepo
 
-В этом репозитории находятся два приложения:
+This repository contains two applications:
 
-- **backend/** – backend на Node.js + Fastify + Prisma
-- **frontend/** – frontend на React + TypeScript + Vite (Telegram WebApp)
+- **backend/** – backend service built with Node.js, Fastify, and Prisma
+- **frontend/** – frontend built with React, TypeScript, and Vite (Telegram WebApp)
 
-Документация организована в каталоге `docs/`:
+Documentation is organized under the `docs/` directory:
 
-- **docs/backend/** – архитектура backend, схема данных, тестирование и интеграция с Telegram
-- **docs/frontend/** – архитектура фронтенда, интеграция с Telegram WebApp, обзор экранов
+- **docs/backend/** – backend architecture, data model, testing, and Telegram integration
+- **docs/frontend/** – frontend architecture, Telegram WebApp integration, and screen overview
 
-### Быстрый старт
+### Quick start
 
 #### Backend
 
@@ -22,7 +22,7 @@ npx prisma migrate dev
 npm run dev
 ```
 
-Подробнее см. `docs/backend/` и краткий `backend/README.md`.
+For more details see `docs/backend/` and the short `backend/README.md`.
 
 #### Frontend
 
@@ -32,13 +32,12 @@ npm install
 npm run dev
 ```
 
-Подробнее см. `docs/frontend/` и краткий `frontend/README.md`.
+For more details see `docs/frontend/` and the short `frontend/README.md`.
 
-### Структура
+### Structure
 
-- `backend/` – серверное приложение (Fastify, Prisma, PostgreSQL)
-- `frontend/` – клиентское приложение (React + Vite) без вложенной папки `webapp`
-- `docs/backend/` – документация по домену, архитектуре и API backend
-- `docs/frontend/` – документация по фронтенду и Telegram WebApp
-
+- `backend/` – server application (Fastify, Prisma, PostgreSQL)
+- `frontend/` – client application (React + Vite) without nested `webapp` folder
+- `docs/backend/` – documentation for backend domain, architecture, and API
+- `docs/frontend/` – documentation for the frontend and the Telegram WebApp
 

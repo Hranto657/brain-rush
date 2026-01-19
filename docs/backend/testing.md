@@ -1,53 +1,54 @@
-# Тестирование POST /auth/telegram
+# Testing POST /auth/telegram
 
-## Предварительные требования
+## Prerequisites
 
-1. Убедитесь, что сервер запущен:
+1. Make sure the server is running:
 
    ```bash
    npm run dev
    ```
 
-2. Убедитесь, что переменная окружения `TELEGRAM_BOT_TOKEN` установлена:
+2. Make sure the `TELEGRAM_BOT_TOKEN` environment variable is set:
 
    ```bash
    export TELEGRAM_BOT_TOKEN="your_bot_token_here"
-   # или в .env файле
+   # or via .env file
    ```
 
-3. Убедитесь, что база данных настроена и миграции применены:
+3. Make sure the database is configured and migrations are applied:
+
    ```bash
    npm run prisma:migrate
    ```
 
-## Способ 1: Использование скрипта генерации initData
+## Method 1: Using the initData generation script
 
-### Шаг 1: Генерация валидного initData
+### Step 1: Generate valid initData
 
-Запустите скрипт генерации:
+Run the generation script:
 
 ```bash
 npm run test:generate-init-data
 ```
 
-Скрипт запросит:
+The script will ask for:
 
-- Telegram Bot Token (или использует `TELEGRAM_BOT_TOKEN` из окружения)
+- Telegram Bot Token (or use `TELEGRAM_BOT_TOKEN` from the environment)
 - Telegram User ID
 - First name
-- Last name (опционально)
-- Username (опционально)
-- Language code (по умолчанию: en)
+- Last name (optional)
+- Username (optional)
+- Language code (default: en)
 
-Скрипт выведет:
+The script will output:
 
-- Сгенерированный `initData`
-- Готовую команду `curl`
-- JSON payload для тестирования
+- Generated `initData`
+- Ready-to-use `curl` command
+- JSON payload for testing
 
-### Шаг 2: Отправка запроса
+### Step 2: Send the request
 
-Используйте выведенную команду `curl` или отправьте POST запрос:
+Use the generated `curl` command or send a POST request:
 
 ```bash
 curl -X POST http://localhost:3000/auth/telegram \
@@ -55,7 +56,7 @@ curl -X POST http://localhost:3000/auth/telegram \
   -d '{"initData": "YOUR_GENERATED_INIT_DATA"}'
 ```
 
-### Ожидаемый результат при успехе:
+### Expected result on success
 
 ```json
 {
@@ -66,9 +67,9 @@ curl -X POST http://localhost:3000/auth/telegram \
 }
 ```
 
-### Ожидаемый результат при ошибке:
+### Expected results on error
 
-**401 Unauthorized** (невалидный initData):
+**401 Unauthorized** (invalid initData):
 
 ```json
 {
@@ -76,7 +77,7 @@ curl -X POST http://localhost:3000/auth/telegram \
 }
 ```
 
-**400 Bad Request** (отсутствует initData):
+**400 Bad Request** (missing initData):
 
 ```json
 {
@@ -84,11 +85,11 @@ curl -X POST http://localhost:3000/auth/telegram \
 }
 ```
 
-## Способ 2: Ручная генерация initData
+## Method 2: Manual initData generation
 
-Если вы хотите создать initData вручную, используйте следующий алгоритм:
+If you want to create `initData` manually, use the following algorithm:
 
-1. Подготовьте данные пользователя:
+1. Prepare the user data:
 
    ```json
    {
@@ -100,91 +101,93 @@ curl -X POST http://localhost:3000/auth/telegram \
    }
    ```
 
-2. Создайте data-check-string:
+2. Build the data-check-string:
 
-   - Отсортируйте все поля кроме `hash` по алфавиту
-   - Формат: `key=value`, разделенные `\n`
-   - Пример: `auth_date=1234567890\nuser={"id":123456789,"first_name":"Test"}`
+   - Sort all fields except `hash` alphabetically
+   - Use the `key=value` format, separated by `\n`
+   - Example: `auth_date=1234567890\nuser={"id":123456789,"first_name":"Test"}`
 
-3. Вычислите secret_key:
+3. Compute the `secret_key`:
 
    ```
    secret_key = HMAC-SHA256(bot_token, "WebAppData")
    ```
 
-4. Вычислите hash:
+4. Compute the `hash`:
 
    ```
    hash = HMAC-SHA256(data-check-string, secret_key)
    ```
 
-5. Соберите initData:
+5. Assemble the final `initData`:
+
    ```
    user=<user_json>&auth_date=<timestamp>&hash=<hash>
    ```
 
-## Тестирование различных сценариев
+## Testing different scenarios
 
-### 1. Валидный initData
+### 1. Valid initData
 
-- Используйте скрипт генерации
-- Ожидается: HTTP 200 с данными пользователя
+- Use the generation script
+- Expected: HTTP 200 with user data
 
-### 2. Невалидная подпись
+### 2. Invalid signature
 
-- Измените `hash` в initData на случайную строку
-- Ожидается: HTTP 401
+- Change `hash` in `initData` to a random string
+- Expected: HTTP 401
 
-### 3. Устаревший auth_date
+### 3. Expired auth_date
 
-- Используйте `auth_date` старше 24 часов
-- Ожидается: HTTP 401
+- Use `auth_date` older than 24 hours
+- Expected: HTTP 401
 
-### 4. Отсутствующий initData
+### 4. Missing initData
 
-- Отправьте запрос без поля `initData`
-- Ожидается: HTTP 400
+- Send a request without the `initData` field
+- Expected: HTTP 400
 
-### 5. Отсутствующий user
+### 5. Missing user
 
-- Создайте initData без поля `user`
-- Ожидается: HTTP 401
+- Create `initData` without the `user` field
+- Expected: HTTP 401
 
-### 6. Невалидный JSON в user
+### 6. Invalid JSON in user
 
-- Используйте некорректный JSON в поле `user`
-- Ожидается: HTTP 401
+- Use invalid JSON in the `user` field
+- Expected: HTTP 401
 
-## Проверка логирования
+## Logging checks
 
-Сервер логирует следующие события:
+The server logs the following events:
 
-- Предупреждение при отсутствии initData
-- Предупреждение при неудачной аутентификации
-- Информация об успешной аутентификации с ID пользователя
+- Warning when `initData` is missing
 
-Логи выводятся в консоль при запуске сервера.
+- Warning when authentication fails
+- Info about successful authentication with the user ID
 
-## Пример полного тестового сценария
+Logs are written to the console when the server is running.
+
+## Example end-to-end test flow
 
 ```bash
-# 1. Запустите сервер
+# 1. Start the server
 npm run dev
 
-# 2. В другом терминале сгенерируйте initData
+# 2. In another terminal generate initData
 npm run test:generate-init-data
 
-# 3. Скопируйте выведенную команду curl и выполните её
+# 3. Copy the generated curl command and execute it
 
-# 4. Проверьте ответ сервера и логи
+# 4. Inspect the server response and logs
 ```
 
-## Безопасность
+## Security
 
-Реализация включает следующие проверки безопасности:
+The implementation includes the following security checks:
 
-1. ✅ Валидация подписи HMAC-SHA256 с использованием bot token
-2. ✅ Проверка актуальности данных (auth_date не старше 24 часов)
-3. ✅ Валидация структуры данных пользователя
-4. ✅ Отклонение невалидных или подделанных данных
-5. ✅ Минимальное логирование без утечки чувствительных данных
+1. ✅ HMAC-SHA256 signature validation using the bot token
+2. ✅ Freshness check (`auth_date` not older than 24 hours)
+3. ✅ Validation of the user data structure
+4. ✅ Rejection of invalid or forged data
+5. ✅ Minimal logging without leaking sensitive data

@@ -21,7 +21,7 @@ export const ResultScreen = () => {
       movesCount: state.movesCount ?? 0,
       result: state.result ?? "abandoned",
     }).catch((error) => {
-      console.error("Ошибка завершения игры", error);
+      console.error("Failed to finish game", error);
     });
   }, [state.sessionId, state.timeRemaining, state.movesCount, state.result]);
 
@@ -32,12 +32,12 @@ export const ResultScreen = () => {
   return (
     <main className="screen result-screen">
       <div className="screen__content">
-        <h1 className="screen__title">Результат</h1>
+        <h1 className="screen__title">Result</h1>
         <p className="screen__subtitle">
-          Игровые результаты будут отображаться здесь.
+          Game results will be displayed here.
         </p>
         <button className="btn btn-primary" onClick={handleRestart}>
-          Сыграть ещё раз
+          Play again
         </button>
       </div>
     </main>

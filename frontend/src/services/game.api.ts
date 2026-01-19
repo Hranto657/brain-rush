@@ -39,7 +39,7 @@ export const startGame = async (
   });
 
   if (!response.ok) {
-    throw new Error(`Ошибка старта игры: ${response.status}`);
+    throw new Error(`Failed to start game: ${response.status}`);
   }
 
   const data = (await response.json()) as StartGameResponse;
@@ -55,7 +55,7 @@ export const finishGame = async (
   });
 
   if (!response.ok) {
-    throw new Error(`Ошибка завершения игры: ${response.status}`);
+    throw new Error(`Failed to finish game: ${response.status}`);
   }
 
   return response.json() as Promise<FinishGameResponse>;
